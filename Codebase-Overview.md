@@ -1,5 +1,5 @@
 ## Initial Setup
-PRYDE Connect is built on Django, ReactJS, and MySQL. Install MySQL if it is not already and create a database for use in your development environment. PRYDE Connect also uses reCAPTCHA v2 checkbox, you will need to get a secret key from Google's reCAPTCHA website.
+PRYDE Connect is built on Django, ReactJS, and PostgreSQL. Install PostgreSQL if it is not already and create a database for use in your development environment. PRYDE Connect also uses reCAPTCHA v2 checkbox, you will need to get a secret key from Google's reCAPTCHA website.
 
 Run `pipenv install -r requirements.txt` in the `backend` folder and `npm install` in the `frontend` folder to install the required dependencies for the backend API and ReactJS frontend.
 
