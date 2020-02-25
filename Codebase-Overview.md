@@ -16,7 +16,7 @@ DATABASE_PORT = "your_db_port_here"
 
 In the `backend` folder, run `pipenv shell` to enter the virtual environment created by `pipenv`. Then run `python manage.py makemigrations api` followed by `python manage.py migrate`. You should then create a superuser to access the admin dashboard for the backend API with `python manage.py createsuperuser` and follow the text prompts to create a superuser.
 
-There are simple scripts in the `backend/scripts` folder that will populate your MySQL database with test users, projects, and collaborators with each script named accordingly.
+There are simple scripts in the `backend/scripts` folder that will populate your PostgreSQL database with test users, projects, and collaborators with each script named accordingly.
 
 ## Authentication
 Users are authenticated and identified through a token based system. Requests to the backend API that require authentication must have the user's authentication token attached to the request. The authentication token is stored in `localStorage`, under the key `pryde_key`. This authentication is passed to the backend API through `request.user.pk`, the `id` of the user that is logged in and making the request.
