@@ -1,18 +1,23 @@
 ## Initial Setup
 PRYDE Connect is built on Django, ReactJS, and PostgreSQL. Install PostgreSQL if it is not already and create a database for use in your development environment. PRYDE Connect also uses reCAPTCHA v2 checkbox, you will need to get a secret key from Google's reCAPTCHA website.
 
-Run `pipenv install -r requirements.txt` in the `backend` folder and `npm install` in the `frontend` folder to install the required dependencies for the backend API and ReactJS frontend.
+Run `pipenv install -r requirements.txt` in the `backend` folder and `npm install` in the `frontend` folder to install the required dependencies for the backend API and ReactJS frontend. If you don't have the `pipenv` package, run `pip install pipenv`.
 
 Create a `.env` file in the `backend` folder with the following template:
 ```
-RECAPTCHA_SECRET_KEY = "your_key_here"
-DJANGO_SECRET_KEY = "your_key_here"
-DATABASE_NAME = "your_db_name_here"
-DATABASE_USER = "your_db_user_here"
-DATABASE_PASSWORD = "your_db_password_here"
-DATABASE_HOST = "your_db_host_here"
-DATABASE_PORT = "your_db_port_here"
+RECAPTCHA_SECRET_DEV_KEY = ''
+RECAPTCHA_SECRET_PRODUCTION_KEY = ''
+DJANGO_SECRET_KEY = ''
+DATABASE_NAME = ''
+DATABASE_USER = ''
+DATABASE_PASSWORD = ''
+DATABASE_HOST = ''
+DATABASE_PORT = 0
+EMAIL_HOST = ''
+EMAIL_HOST_USER = ''
+EMAIL_HOST_PASSWORD = ''
 ```
+The variable names should be pretty self explanatory, just fill them in with the appropriate information that matches your setup.
 
 In the `backend` folder, run `pipenv shell` to enter the virtual environment created by `pipenv`. Then run `python manage.py makemigrations api` followed by `python manage.py migrate`. You should then create a superuser to access the admin dashboard for the backend API with `python manage.py createsuperuser` and follow the text prompts to create a superuser.
 
