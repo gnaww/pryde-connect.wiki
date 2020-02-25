@@ -28,3 +28,8 @@ For the frontend, you will first need to build the changes you've made using `np
 
 ## Authentication
 Users are authenticated and identified through a token based system. Requests to the backend API that require authentication must have the user's authentication token attached to the request. The authentication token is stored in `localStorage`, under the key `pryde_key`. This authentication is passed to the backend API through `request.user.pk`, the `id` of the user that is logged in and making the request.
+
+## Adding new options to create profile/project questions
+For adding new options to the research topics and research interests, refer to this commit: https://github.com/gnaww/pryde-connect/commit/dd033885778172f19548564e8ba4ba476d26332f
+
+For adding new options to the age ranges and delivery modes, refer to this commit: https://github.com/gnaww/pryde-connect/commit/54a4c4762777bd64368e832b8a8d65706aa7b06b
