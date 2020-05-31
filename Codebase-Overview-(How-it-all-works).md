@@ -1,3 +1,5 @@
+Knowledge of how Django/Django Rest Framework/ReactJS work at a basic level is assumed.
+
 ## Authentication
 Users are authenticated and identified through a token based system. Requests to the backend API that require authentication as part of its permissions must have the user's authentication token attached to the request. Here is an example of how to attach the authentication token is attached in an frontend API request:
 ```
