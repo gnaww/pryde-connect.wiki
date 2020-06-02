@@ -23,7 +23,7 @@ In the `backend` folder, run `pipenv shell` to enter the virtual environment cre
 There are simple Python scripts in the `backend/scripts` folder that will populate your PostgreSQL database with test users, projects, and collaborators with each script named accordingly.
 
 ## Deploying to Production Server
-The current method can and should be improved, I just never found time to automate the process. To deploy local/development changes to the live production server, I have been using the File Manager on the [server dashboard](https://cu-humec-03.mediathree.net:2083/). In terms of repo organization, the `master` branch contains the code that should be running on the live server. The `develop` branch and any other branches are not ready for deployment yet.
+The current method can and should be improved, I just never found time to automate the process. To deploy local/development changes to the live production server, I have been using the File Manager on the [server dashboard](https://cu-humec-03.mediathree.net:2083/). In terms of repo organization, the `master` branch contains the code that should be running on the live server. The `develop` branch and any other branches are not ready for deployment yet. In the future, the below steps should probably be automated with a shell script that uses `scp` to upload the files to the server or something similar.
 
 Follow the steps below in the File Manager:
 
