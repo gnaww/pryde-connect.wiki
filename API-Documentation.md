@@ -3,3 +3,5 @@
 # Project Related Endpoints
 
 # Collaborator Related Endpoints
+
+# API Endpoint Permissions
