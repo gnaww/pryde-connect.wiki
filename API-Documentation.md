@@ -6,7 +6,7 @@
 
 ## API Endpoint Permissions
 
-**CanEditCollaborators**
+### **CanEditCollaborators**
 
 Collaborators on a project have a property `editCollaboratorsPermission`. If this property is set to `True`, then this user is allowed to make requests to the following endpoints:
 * `project/<int:pk>/collaborator/add/`
