@@ -12,4 +12,5 @@ Collaborators on a project have a property `editCollaboratorsPermission`. If thi
 * `project/<int:pk>/collaborator/add/`
 * `project/<int:pk>/collaborator/update/`
 * `project/<int:pk>/collaborator/delete/`
+
 The owner of the project has all permissions by default.
