@@ -6,7 +6,6 @@ Run `pipenv install -r requirements.txt` in the `backend` folder and `npm instal
 Create a `.env` file in the `backend` folder with the following template:
 ```
 RECAPTCHA_SECRET_DEV_KEY = ''
-RECAPTCHA_SECRET_PRODUCTION_KEY = ''
 DJANGO_SECRET_KEY = ''
 DATABASE_NAME = ''
 DATABASE_USER = ''
