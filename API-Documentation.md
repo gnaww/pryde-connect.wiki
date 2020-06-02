@@ -1,7 +1,7 @@
-# User Related Endpoints
+## User Related Endpoints
 
-# Project Related Endpoints
+## Project Related Endpoints
 
-# Collaborator Related Endpoints
+## Collaborator Related Endpoints
 
-# API Endpoint Permissions
+## API Endpoint Permissions
