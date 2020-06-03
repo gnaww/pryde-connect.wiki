@@ -42,6 +42,6 @@ This permission checks if the user making the request is the same as the user be
 
 ### isRealUser
 
-This permission checks if the user signing up is a real user using the reCAPTCHA API. Using the reCAPTCHA token generated during signup, it makes a request to the reCAPTCHA API to verify the user. If the API response is true, the user making the request is allowed to access `rest-auth/registration/` endpoint.
+This permission checks if the user signing up is a real user using the reCAPTCHA API. Using the reCAPTCHA token generated during signup, it makes a request to the reCAPTCHA API to verify the user. If the API response is true, the user making the request is allowed to access the `rest-auth/registration/` endpoint.
 
 **Important note**: Because `rest-auth/registration/` is a built in endpoint from the [django-rest-auth](https://github.com/Tivix/django-rest-auth) library, the `isRealUser` permission was not able to be integrated the standard `django-rest-framework` way. Instead, the line `REST_AUTH_REGISTER_PERMISSION_CLASSES = ('api.permissions.isRealUser', 'rest_framework.permissions.AllowAny')` had to be added to `settings.py` for the permission to be integrated into the endpoint. The existence of this setting to configure `django-rest-auth` was not in their documentation while we were developing PRYDE Connect and we could only discover it by looking through `django-rest-auth`'s source code.
