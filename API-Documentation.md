@@ -55,7 +55,7 @@ Collaborators on a project have a property `editCollaboratorsPermission`. If thi
 
 The owner of the project has all project related permissions by default.
 
-### CanDeleteProject/CanEditProject
+### CanDeleteProject + CanEditProject
 
 Similar to `CanEditCollaborators`, collaborators on a project have a property `deletePermission` and `editPermission`. If this property is set to `True`, then the user making the request can access the following endpoints respectively:
 * `/project/:id/delete/`
