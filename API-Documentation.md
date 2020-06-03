@@ -1,14 +1,14 @@
-**Note: All of the endpoints described below are prefixed with `api/v1/`, which can be changed in the file `backend/pryde_backend/urls.py`
+**Note: All of the endpoints described below are prefixed with `/api/v1/`, which can be changed in the file `backend/pryde_backend/urls.py`**
 
 ## User Related Endpoints
 
 ### GET /users/
 
-_Description:_ Returns a list of all users who have verified their emails.
+_Description:_ Returns a list of all users who have **verified** their emails.
 
 _Permissions:_ None
 
-_Arguments/Payload_: None
+_Parameters/Payload_: None
 
 _Example response:_
 ```
@@ -36,7 +36,7 @@ _Example response:_
 * `type` is either `"user"` or `"project"`, used to determine what kind of card style to display on the website
 * `role` is either `"Practitioner"` or `"Researcher"`
 * `locatedAtCornell` and `locatedAtCCE` are set during the signup process and are used to display the Cornell and CCE badges on user profiles
-* `researchInterests` is simply an array/list of strings
+* `researchInterests` is simply an array of strings
 ### GET /user/
 
 ### GET /user/:id/
