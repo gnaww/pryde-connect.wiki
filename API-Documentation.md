@@ -44,6 +44,8 @@ _Example response:_
 
 ## Collaborator Related Endpoints
 
+## Search Related Endpoints
+
 ## API Endpoint Permissions
 
 ### CanEditCollaborators
