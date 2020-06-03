@@ -6,6 +6,8 @@
 
 _Description:_ Returns a list of all users who have verified their emails.
 
+_Permissions:_ None
+
 _Arguments/Payload_: None
 
 _Example response:_
