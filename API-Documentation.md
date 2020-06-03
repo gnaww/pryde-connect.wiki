@@ -23,7 +23,7 @@ _Example response:_
     "affiliation": "Cornell University",
     "locatedAtCornell": true,
     "locatedAtCCE": false,
-    "researchInterests": ["foo", 'bar"],
+    "researchInterests": ["foo", "bar"],
     "location": "Ithaca, NY",
     "email": "test@gmail.com",
     "numProjects": 0,
@@ -32,9 +32,14 @@ _Example response:_
   ...
 ]
 ```
+**Notes:**
+* `type` is either `"user"` or `"project"`, used to determine what kind of card style to display on the website
+* `role` is either `"Practitioner"` or `"Researcher"`
+* `locatedAtCornell` and `locatedAtCCE` are set during the signup process and are used to display the Cornell and CCE badges on user profiles
+* `researchInterests` is simply an array/list of strings
 ### GET /user/
 
-### GET /user/<int:pk/
+### GET /user/:id/
 ## Project Related Endpoints
 
 ## Collaborator Related Endpoints
@@ -44,17 +49,17 @@ _Example response:_
 ### CanEditCollaborators
 
 Collaborators on a project have a property `editCollaboratorsPermission`. If this property is set to `True`, then the user making the request is allowed to access the following endpoints:
-* `/project/<int:pk>/collaborator/add/`
-* `/project/<int:pk>/collaborator/update/`
-* `/project/<int:pk>/collaborator/delete/`
+* `/project/:id/collaborator/add/`
+* `/project/:id/collaborator/update/`
+* `/project/:id/collaborator/delete/`
 
 The owner of the project has all project related permissions by default.
 
 ### CanDeleteProject/CanEditProject
 
 Similar to `CanEditCollaborators`, collaborators on a project have a property `deletePermission` and `editPermission`. If this property is set to `True`, then the user making the request can access the following endpoints respectively:
-* `/project/<int:pk>/delete/`
-* `/project/<int:pk>/update/`
+* `/project/:id/delete/`
+* `/project/:id/update/`
 
 The owner of the project has all project related permissions by default.
 
@@ -66,7 +71,7 @@ This permission checks if the user making the request is listed as a collaborato
 
 This permission checks if the user making the request is the same as the user being edited. If true, then the user making the request is allowed to access the following endpoints:
 * `/user/update/`
-* `/user/<int:pk/delete/`
+* `/user/:id/delete/`
 * `/user/picture/`
 * `/user/email/`
 * `/user/preferences/`
@@ -77,4 +82,4 @@ This permission checks if the user making the request is the same as the user be
 
 This permission checks if the user signing up is a real user using the reCAPTCHA API. Using the reCAPTCHA token generated during signup, it makes a request to the reCAPTCHA API to verify the user. If the API response is true, the user making the request is allowed to access the `/rest-auth/registration/` endpoint.
 
-**Important note**: Because `/rest-auth/registration/` is a built in endpoint from the [django-rest-auth](https://github.com/Tivix/django-rest-auth) library, the `isRealUser` permission was not able to be integrated the standard [standard django-reset-framework way](https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/). Instead, the line `REST_AUTH_REGISTER_PERMISSION_CLASSES = ('api.permissions.isRealUser', 'rest_framework.permissions.AllowAny')` had to be added to `settings.py` for the permission to be integrated into the endpoint. The existence of this setting to configure django-rest-auth was **not** in their documentation while we were developing PRYDE Connect, and we only discovered it by looking through django-rest-auth's source code.
+**Important note:** Because `/rest-auth/registration/` is a built in endpoint from the [django-rest-auth](https://github.com/Tivix/django-rest-auth) library, the `isRealUser` permission was not able to be integrated the standard [standard django-reset-framework way](https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/). Instead, the line `REST_AUTH_REGISTER_PERMISSION_CLASSES = ('api.permissions.isRealUser', 'rest_framework.permissions.AllowAny')` had to be added to `settings.py` for the permission to be integrated into the endpoint. The existence of this setting to configure django-rest-auth was **not** in their documentation while we were developing PRYDE Connect, and we only discovered it by looking through django-rest-auth's source code.
