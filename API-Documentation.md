@@ -4,6 +4,12 @@
 
 ### users/
 
+Returns a list of all users who have verified their emails. Response schema is as follows:
+```
+[
+
+]
+```
 ### user/
 
 ### user/<int:pk/
