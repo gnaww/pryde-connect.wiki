@@ -3,7 +3,6 @@
 ## User Related Endpoints
 
 ### GET /users/
-
 _Description:_ Returns a list of all users who have **verified** their emails.
 
 _Permissions:_ None
@@ -37,6 +36,7 @@ _Example response:_
 * `role` is either `"Practitioner"` or `"Researcher"`
 * `locatedAtCornell` and `locatedAtCCE` are set during the signup process and are used to display the Cornell and CCE badges on user profiles
 * `researchInterests` is simply an array of strings
+
 ### GET /user/
 _Description:_ 
 
@@ -51,6 +51,18 @@ _Example response:_
 **Notes:**
 * 
 ### GET /user/:id/
+_Description:_ 
+
+_Permissions:_ 
+
+_Parameters/Payload:_ 
+
+_Example response:_
+```
+
+```
+**Notes:**
+* 
 ## Project Related Endpoints
 
 ## Collaborator Related Endpoints
