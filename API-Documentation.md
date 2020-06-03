@@ -1,4 +1,4 @@
-**Note: All of the endpoints described below are prefixed with `/api/v1/`, which can be changed in the file `backend/pryde_backend/urls.py`**
+**Note: All of the endpoints documented below are prefixed with `/api/v1/`, which can be changed in the file `backend/pryde_backend/urls.py`**
 
 ## User Related Endpoints
 
