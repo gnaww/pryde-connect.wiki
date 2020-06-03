@@ -2,7 +2,7 @@
 
 ## User Related Endpoints
 
-### users/
+### GET users/
 
 _Description:_ Returns a list of all users who have verified their emails.
 
@@ -32,9 +32,9 @@ _Example response:_
   ...
 ]
 ```
-### user/
+### GET user/
 
-### user/<int:pk/
+### GET user/<int:pk/
 ## Project Related Endpoints
 
 ## Collaborator Related Endpoints
