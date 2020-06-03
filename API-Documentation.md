@@ -4,10 +4,26 @@
 
 ### users/
 
-Returns a list of all users who have verified their emails. Response schema is as follows:
+Returns a list of all users who have verified their emails. Example API response:
 ```
 [
-
+  {
+    "pk": 1,
+    "type": "user",
+    "profile_picture": "https://prydeconnect.bctr.cornell.edu/api/media/profile_pictures/pic.jpg",
+    "first_name": "John",
+    "last_name": "Smith",
+    "role": "Practitioner",
+    "affiliation": "Cornell University",
+    "locatedAtCornell": true,
+    "locatedAtCCE": false,
+    "researchInterests": ["foo", 'bar"],
+    "location": "Ithaca, NY",
+    "email": "test@gmail.com",
+    "numProjects": 0,
+    "date_joined": "2020-01-13T20:18:18.596428Z"
+  },
+  ...
 ]
 ```
 ### user/
