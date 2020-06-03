@@ -38,7 +38,18 @@ _Example response:_
 * `locatedAtCornell` and `locatedAtCCE` are set during the signup process and are used to display the Cornell and CCE badges on user profiles
 * `researchInterests` is simply an array of strings
 ### GET /user/
+_Description:_ 
 
+_Permissions:_ 
+
+_Parameters/Payload:_ 
+
+_Example response:_
+```
+
+```
+**Notes:**
+* 
 ### GET /user/:id/
 ## Project Related Endpoints
 
