@@ -8,7 +8,7 @@ _Description:_ Returns a list of all users who have verified their emails.
 
 _Arguments/Payload_: None
 
-_Example API response:_
+_Example response:_
 ```
 [
   {
