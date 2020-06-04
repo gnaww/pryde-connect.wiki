@@ -37,8 +37,6 @@ _Example response:_
 * `locatedAtCornell` and `locatedAtCCE` are set during the signup process and are used to display the Cornell and CCE badges on user profiles
 * `researchInterests` is simply an array of strings
 
-***
-
 ### GET /user/
 _Description:_ Returns the profile information of the currently logged in user.
 
@@ -121,8 +119,6 @@ Invalid authentication token:
 * `researchInterests`/`researchTopics`/`deliveryModes`/`ageRanges`/`roles` are just arrays of strings, populated by options selected by the user during signup
 * `owner` in a project object refers to the user that created the project
 * `visible` in a project object is `true` if the user chose to keep the project visible on their profile, `false` if otherwise
-
-***
 
 ### GET /user/:id/
 _Description:_ Returns the user that is identified by the parameter `id`.
