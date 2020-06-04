@@ -42,7 +42,7 @@ _Description:_ Returns the profile information of the currently logged in user.
 
 _Permissions:_ `IsAuthenticated`, user must provide an authentication token to access this endpoint
 
-_Parameters/Payload:_ Requires to have a header with the key `Authorization` and the value `Token <your_auth_token>`.
+_Parameters/Payload:_ Requires the headers `{ "Authorization": "Token <your_auth_token>" }`.
 
 _Example response:_
 
@@ -138,6 +138,121 @@ User not found:
 {
     "detail": "Not found."
 }
+```
+**Notes:**
+* This endpoint has the same response schema as GET /user/ except the project object does not have a `visible` field. Instead, any project the user set `showProjectOnProfile = false` for will not be returned in the response.
+
+### POST /user/update/
+_Description:_ Updates user's profile information.
+
+_Permissions:_ `CanEditDeleteUser` and `IsAuthenticated`, user making request must be authenticated and be the user that is being updated
+
+_Parameters/Payload:_ 
+
+Requires the headers `{ "Content-Type": "application/json", "Authorization": "Token <your_auth_token>" }`
+
+Payload schema:
+```
+{
+    "role": 1,
+    "first_name": "Samantha",
+    "last_name": "Johnson",
+    "locatedAtCornell": false,
+    "locatedAtCCE": false,
+    "displayRole": "Practice Focused Role",
+    "affiliation": "Cornell University",
+    "location": "Ithaca, NY",
+    "email": "test@gmail.com",
+    "phone": "+1234567890",
+    "website": "http://example.com",
+    "researchInterests": [
+        "Education & Learning",
+        "Peer Relationships"
+    ],
+    "researchDescription": "I love doing research",
+    "roles": [
+        "Design youth programs",
+        "Train volunteers"
+    ],
+    "ageRanges": [
+        "Young adults (18-24 years)"
+    ],
+    "deliveryModes": [
+        "Clubs"
+    ],
+    "researchNeeds": "",
+    "evaluationNeeds": ""
+}
+```
+
+_Example response:_ HTTP status 200 if successful, 400 if an error occurred.
+
+**Notes:**
+* `role` is `1` for Practitioner, `2` for Researcher
+
+### DELETE /user/:id/delete/
+_Description:_ Deletes the user corresponding to `id`
+
+_Permissions:_ `CanEditDeleteUser` and `IsAuthenticated`, user making request must be authenticated and be the user that is being deleted
+
+_Parameters/Payload:_ :id, refers to the unique number corresponding to each user. Requires the header `{ "Authorization": "Token <your_auth_token>" }`
+
+_Example response:_
+HTTP status 204 if successful, 400 if an error occurred.
+
+### GET /user/:id/
+_Description:_ Returns the user that is identified by the parameter `id`.
+
+_Permissions:_ None
+
+_Parameters/Payload:_ :id, refers to the unique number corresponding to each user
+
+_Example response:_
+```
+```
+
+### GET /user/:id/
+_Description:_ Returns the user that is identified by the parameter `id`.
+
+_Permissions:_ None
+
+_Parameters/Payload:_ :id, refers to the unique number corresponding to each user
+
+_Example response:_
+```
+```
+
+### GET /user/:id/
+_Description:_ Returns the user that is identified by the parameter `id`.
+
+_Permissions:_ None
+
+_Parameters/Payload:_ :id, refers to the unique number corresponding to each user
+
+_Example response:_
+```
+```
+
+### GET /user/:id/
+_Description:_ Returns the user that is identified by the parameter `id`.
+
+_Permissions:_ None
+
+_Parameters/Payload:_ :id, refers to the unique number corresponding to each user
+
+_Example response:_
+```
+```
+
+### GET /user/:id/
+_Description:_ Returns the user that is identified by the parameter `id`.
+
+_Permissions:_ None
+
+_Parameters/Payload:_ :id, refers to the unique number corresponding to each user
+
+_Example response:_
+```
 ```
 **Notes:**
 * This endpoint has the same response schema as GET /user/ except the project object does not have a `visible` field. Instead, any project the user set `showProjectOnProfile = false` for will not be returned in the response.
