@@ -205,7 +205,7 @@ _Description:_ Replaces the existing profile picture file or uploads a new one i
 
 _Permissions:_ `CanEditDeleteUser` and `IsAuthenticated`, user making request must be authenticated and be the user that is being updated
 
-_Parameters/Payload:_ Requires the headers `{ "Authorization": "Token <your_auth_token>", "Content-Type": "multipart/form-data" }. Payload should contain a key of `file` with the value being the uploaded file data.
+_Parameters/Payload:_ Requires the headers `{ "Authorization": "Token <your_auth_token>", "Content-Type": "multipart/form-data" }`. Payload must have a key of `file` with the value being the uploaded file data.
 
 _Example response:_ HTTP status 201 if successful, 400 if file was over 3MB or an error occurred.
 
@@ -214,7 +214,11 @@ _Description:_ Changes the email attached to the user's profile/login informatio
 
 _Permissions:_ `CanEditDeleteUser` and `IsAuthenticated`, user making request must be authenticated and be the user that is being updated
 
-_Parameters/Payload:_ Requires the headers `{ "Authorization": "Token <your_auth_token>" }`. Payload must be formatted like so: `{ "email": "test@gmail.com" }`.
+_Parameters/Payload:_ 
+
+Requires the headers `{ "Authorization": "Token <your_auth_token>" }`. 
+
+Payload schema: `{ "email": "test@gmail.com" }`.
 
 _Example response:_
 HTTP status 200 if successful, 400 if an error occurred.
@@ -264,7 +268,8 @@ Payload schema:
       "type": 2,
       "name": "ageRange",
       "value": "Infants (0-1 year)"
-    }
+    },
+    ...
   ]
 }
 ```
@@ -277,14 +282,14 @@ HTTP status 201 if successful, 400 if an error occurred.
 * `preferenceName` is one of `researchInterest`/`researchTopic`/`deliveryMode`/`ageRange`
 
 ### DELETE /user/preferences/delete/
-_Description:_ Unsubscribes logged in user from monthly newsletter by deleting all email preferences
+_Description:_ Unsubscribes logged in user from monthly newsletter by deleting all email preferences.
 
 _Permissions:_ `CanEditDeleteUser` and `IsAuthenticated`, user making request must be authenticated and be the user that is being updated
 
 _Parameters/Payload:_ Requires the headers `{ "Authorization": "Token <your_auth_token>" }`
 
 _Example response:_
-HTTP status 204 if successful, 400 if an error occurred
+HTTP status 204 if successful, 400 if an error occurred, 404 if user had no email preferences
 
 ## Project Related Endpoints
 
