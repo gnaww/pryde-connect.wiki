@@ -140,7 +140,7 @@ User not found:
 }
 ```
 **Notes:**
-* This endpoint has the same response schema as GET /user/ except the project object does not have a `visible` field. Instead, any project the user set `showProjectOnProfile = false` for will not be returned in the response.
+* This endpoint has the same response schema as **GET /user/** except the project object does not have a `visible` field. Instead, any project the user set `showProjectOnProfile = false` for will not be returned in the response.
 
 ### PUT /user/update/
 _Description:_ Updates user's profile information.
