@@ -38,31 +38,109 @@ _Example response:_
 * `researchInterests` is simply an array of strings
 
 ### GET /user/
-_Description:_ 
+_Description:_ Returns the profile information of the currently logged in user.
 
-_Permissions:_ 
+_Permissions:_ `IsAuthenticated`, user be authenticated to access this endpoint
 
-_Parameters/Payload:_ 
+_Parameters/Payload:_ Requires to have a header with the key `Authorization` and the value `Token <your_auth_token>`.
 
 _Example response:_
-```
 
+Valid authentication token:
+```
+{
+    "id": 1,
+    "projects": [
+        {
+            "pk": 12,
+            "type": "project",
+            "name": "Project Name",
+            "owner": {
+                "pk": 2,
+                "first_name": "John",
+                "last_name": "Smith",
+                "affiliation": "Cornell University",
+                "location": "Cornell University",
+                "email": "test@gmail.com",
+                "phone": "+1234567890",
+                "website": "",
+                "type": "user",
+                "role": "Researcher"
+            },
+            "status": "In Progress",
+            "summary": "",
+            "ageRanges": [
+                "Young teens (12-14 years)"
+            ],
+            "researchTopics": [
+                "Education & Learning"
+            ],
+            "deliveryModes": [
+                "Afterschool programs"
+            ],
+            "datePosted": "2020-04-23T16:30:53.298319Z",
+            "visible": true
+        }
+    ],
+    "role": "Researcher",
+    "researchInterests": [
+        "Diversity Equity & Inclusion"
+    ],
+    "ageRanges": [
+        "Teenagers (15-17 years)"
+    ],
+    "deliveryModes": [],
+    "first_name": "Foo",
+    "last_name": "Bar",
+    "date_joined": "2020-01-23T02:44:42.145212Z",
+    "locatedAtCornell": true,
+    "locatedAtCCE": false,
+    "displayRole": "Faculty",
+    "affiliation": "BCTR",
+    "location": "Cornell University",
+    "email": "foo@gmail.com",
+    "phone": "",
+    "website": "http://example.com",
+    "researchDescription": "",
+    "roles": ["role1", "role2"],
+    "researchNeeds": "",
+    "evaluationNeeds": "",
+    "profile_picture": "https://prydeconnect.bctr.cornell.edu/api/media/profile_pictures/pic.jpg"
+}
+```
+Invalid authentication token:
+```
+{
+    "detail": "Invalid token."
+}
 ```
 **Notes:**
-* 
+* `id` and `pk` are interchangeable, they refer to the number that uniquely identifies a project or user.
+* `researchInterests`/`researchTopics`/`deliveryModes`/`ageRanges`/`roles` are just arrays of strings, populated by options selected by the user during signup
+* `owner` in a project object refers to the user that created the project
+* `visible` in a project object is `true` if the user chose to keep the project visible on their profile, `false` if otherwise
+
 ### GET /user/:id/
-_Description:_ 
+_Description:_ Returns the user that is identified by the parameter `id`.
 
-_Permissions:_ 
+_Permissions:_ None
 
-_Parameters/Payload:_ 
+_Parameters/Payload:_ :id, refers to the unique number corresponding to each user
 
 _Example response:_
-```
 
+User found:
+```
+Refer to GET /user/, same response schema
+```
+User not found:
+```
+{
+    "detail": "Not found."
+}
 ```
 **Notes:**
-* 
+* This endpoint has the same response schema as GET /user/ except the project object does not have a `visible` field. Instead, any project the user set `showProjectOnProfile = false` for will not be returned in the response.
 ## Project Related Endpoints
 
 ## Collaborator Related Endpoints
