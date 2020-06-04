@@ -142,7 +142,7 @@ User not found:
 **Notes:**
 * This endpoint has the same response schema as GET /user/ except the project object does not have a `visible` field. Instead, any project the user set `showProjectOnProfile = false` for will not be returned in the response.
 
-### POST /user/update/
+### PUT /user/update/
 _Description:_ Updates user's profile information.
 
 _Permissions:_ `CanEditDeleteUser` and `IsAuthenticated`, user making request must be authenticated and be the user that is being updated
@@ -200,62 +200,92 @@ _Parameters/Payload:_ :id, refers to the unique number corresponding to each use
 _Example response:_
 HTTP status 204 if successful, 400 if an error occurred.
 
-### GET /user/:id/
-_Description:_ Returns the user that is identified by the parameter `id`.
+### POST /user/picture/
+_Description:_ Replaces the existing profile picture file or uploads a new one if did not previously exist.
 
-_Permissions:_ None
+_Permissions:_ `CanEditDeleteUser` and `IsAuthenticated`, user making request must be authenticated and be the user that is being updated
 
-_Parameters/Payload:_ :id, refers to the unique number corresponding to each user
+_Parameters/Payload:_ Requires the headers `{ "Authorization": "Token <your_auth_token>", "Content-Type": "multipart/form-data" }. Payload should contain a key of `file` with the value being the uploaded file data.
+
+_Example response:_ HTTP status 201 if successful, 400 if file was over 3MB or an error occurred.
+
+### PUT /user/email/
+_Description:_ Changes the email attached to the user's profile/login information
+
+_Permissions:_ `CanEditDeleteUser` and `IsAuthenticated`, user making request must be authenticated and be the user that is being updated
+
+_Parameters/Payload:_ Requires the headers `{ "Authorization": "Token <your_auth_token>" }`. Payload must be formatted like so: `{ "email": "test@gmail.com" }`.
+
+_Example response:_
+HTTP status 200 if successful, 400 if an error occurred.
+
+### GET /user/preferences/
+_Description:_ Returns the logged in user's email preferences.
+
+_Permissions:_ `CanEditDeleteUser` and `IsAuthenticated`, user making request must be authenticated and be the user that is being updated
+
+_Parameters/Payload:_ Requires the headers `{ "Authorization": "Token <your_auth_token>" }`
 
 _Example response:_
 ```
+[
+  {
+    "type": "1",
+    "preferenceName": "researchTopics",
+    "preferenceValue": "Peer Relationships"
+  },
+  ...
+]
 ```
 
-### GET /user/:id/
-_Description:_ Returns the user that is identified by the parameter `id`.
-
-_Permissions:_ None
-
-_Parameters/Payload:_ :id, refers to the unique number corresponding to each user
-
-_Example response:_
-```
-```
-
-### GET /user/:id/
-_Description:_ Returns the user that is identified by the parameter `id`.
-
-_Permissions:_ None
-
-_Parameters/Payload:_ :id, refers to the unique number corresponding to each user
-
-_Example response:_
-```
-```
-
-### GET /user/:id/
-_Description:_ Returns the user that is identified by the parameter `id`.
-
-_Permissions:_ None
-
-_Parameters/Payload:_ :id, refers to the unique number corresponding to each user
-
-_Example response:_
-```
-```
-
-### GET /user/:id/
-_Description:_ Returns the user that is identified by the parameter `id`.
-
-_Permissions:_ None
-
-_Parameters/Payload:_ :id, refers to the unique number corresponding to each user
-
-_Example response:_
-```
-```
 **Notes:**
-* This endpoint has the same response schema as GET /user/ except the project object does not have a `visible` field. Instead, any project the user set `showProjectOnProfile = false` for will not be returned in the response.
+* `type` is either `1` or `2`, with 1 referring to a project email preference and 2 referring to a user email preference.
+* `preferenceName` is one of `researchInterest`/`researchTopic`/`deliveryMode`/`ageRange`
+
+### POST /user/preferences/update/
+_Description:_ Updates the email preferences of the logged in user. Deletes any previously existing email preferences and saves new ones.
+
+_Permissions:_ `CanEditDeleteUser` and `IsAuthenticated`, user making request must be authenticated and be the user that is being updated
+
+_Parameters/Payload:_ 
+
+Requires the headers `{ "Authorization": "Token <your_auth_token>" }`
+
+Payload schema:
+```
+{
+  "preferences": [
+    {
+      "type": 1,
+      "name": "deliveryMode",
+      "value": "Clubs"
+    },
+    {
+      "type": 2,
+      "name": "ageRange",
+      "value": "Infants (0-1 year)"
+    }
+  ]
+}
+```
+
+_Example response:_
+HTTP status 201 if successful, 400 if an error occurred.
+
+**Notes:**
+* `type` is either `1` or `2`, with 1 referring to a project email preference and 2 referring to a user email preference.
+* `preferenceName` is one of `researchInterest`/`researchTopic`/`deliveryMode`/`ageRange`
+
+### DELETE /user/preferences/delete/
+_Description:_ Unsubscribes logged in user from monthly newsletter by deleting all email preferences
+
+_Permissions:_ `CanEditDeleteUser` and `IsAuthenticated`, user making request must be authenticated and be the user that is being updated
+
+_Parameters/Payload:_ Requires the headers `{ "Authorization": "Token <your_auth_token>" }`
+
+_Example response:_
+HTTP status 204 if successful, 400 if an error occurred
+
 ## Project Related Endpoints
 
 ## Collaborator Related Endpoints
