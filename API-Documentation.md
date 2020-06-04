@@ -40,7 +40,7 @@ _Example response:_
 ### GET /user/
 _Description:_ Returns the profile information of the currently logged in user.
 
-_Permissions:_ `IsAuthenticated`, user be authenticated to access this endpoint
+_Permissions:_ `IsAuthenticated`, user must provide an authentication token to access this endpoint
 
 _Parameters/Payload:_ Requires to have a header with the key `Authorization` and the value `Token <your_auth_token>`.
 
