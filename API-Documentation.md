@@ -293,6 +293,176 @@ HTTP status 204 if successful, 400 if an error occurred, 404 if user had no emai
 
 ## Project Related Endpoints
 
+### GET /projects/
+_Description:_ Returns a list of all projects
+
+_Permissions:_ None
+
+_Parameters/Payload_: None
+
+_Example response:_
+```
+[
+  {
+    "pk": 1,
+    "type": "project",
+    "name": "Project Name",
+    "owner": {
+      "pk": 2,
+      "first_name": "John",
+      "last_name": "Smith",
+      "affiliation": "BCTR",
+      "location": "Cornell University",
+      "email": "test@gmail.com",
+      "phone": "+1234567890",
+      "website": "",
+      "type": "user",
+      "role": "Researcher"
+    },
+    "status": "In Progress",
+    "summary": "Project summary.",
+    "ageRanges": [
+      "Middle childhood (9-11 years)"
+    ],
+    "researchTopics": [
+      "Science Technology Engineering & Math (STEM)"
+    ],
+    "deliveryModes": [
+      "Online survey"
+    ],
+    "datePosted": "2020-01-14T21:31:49.111408Z",
+    "visible": true
+  },
+  ...
+]
+```
+**Notes:**
+* `type` is either `"user"` or `"project"`, used to determine what kind of card style to display on the website
+* `role` is either `"Practitioner"` or `"Researcher"`
+* `status` is one of `"Not Started"`, `"In Progress"`, or `"Completed"`
+* The `visible` field is still returned in the response because the same serializer for projects is used on the profile page and browse page
+
+### GET /project/:id/
+_Description:_ Returns the project identified with the number `id`
+
+_Permissions:_ None
+
+_Parameters/Payload_: None
+
+_Example response:_
+```
+{
+  "id": 1,
+  "status": "In Progress",
+  "owner": {
+    "pk": 2,
+    "first_name": "John",
+    "last_name": "Smith",
+    "affiliation": "BCTR",
+    "location": "Cornell University",
+    "email": "test@gmail.com",
+    "phone": "+1234567890",
+    "website": "",
+    "type": "user",
+    "role": "Researcher"
+  },
+  "collaborators": [
+    {
+      "pk": 3,
+      "type": "user",
+      "profile_picture": "/api/media/profile_pictures/pic.jpg",
+      "first_name": "Foo",
+      "last_name": "Bar",
+      "role": "Researcher",
+      "affiliation": "BCTR",
+      "locatedAtCornell": true,
+      "locatedAtCCE": false,
+      "researchInterests": [
+        "Positive Youth Development"
+      ],
+      "location": "Cornell University",
+      "email": "test1@gmail.com",
+      "numProjects": 2,
+      "date_joined": "2020-01-13T20:18:18.596428Z"
+    }
+  ],
+  "ageRanges": [
+    "Young teens (12-14 years)"
+  ],
+  "researchTopics": [
+    "Education & Learning"
+  ],
+  "deliveryModes": [
+    "Online survey"
+  ],
+  "additionalFiles": [
+    {
+      "file_path": "https://prydeconnect.bctr.cornell.edu/api/media/project_files/file.pdf",
+      "file_name": "File.pdf",
+      "pk": 3
+    }
+  ],
+  "name": "Project Name",
+  "summary": "Project summary.",
+  "timeline": "Ending in 2020",
+  "commitmentLength": "Less than 30 minutes",
+  "incentives": "Participants will recieve a $10 electronic gift card to Amazon.com",
+  "additionalInformation": "",
+  "datePosted": "2020-01-14T21:31:49.111408Z",
+  "alternateContact": {
+    "email": "",
+    "phone": "",
+    "website": "",
+    "last_name": "",
+    "first_name": ""
+  },
+  "alternateLocation": ""
+}
+```
+**Notes:**
+* `owner` is the user that submitted and created the project
+* `collaborators` must be another user on the website, they represent people that are also working on the project
+* `additionalFiles` are any files the user uploaded to the project
+* `alternateContact` and `alternateLocation` are for the user to specify alternate contact information, by default a project page displays the user's information
+
+### POST /project/create/
+_Description:_ Creates a new project under the logged in user.
+
+_Permissions:_ `IsAuthenticated`, user must provide an authentication token
+
+_Parameters/Payload_: 
+
+Requires the headers `{ "Content-Type": "application/json", "Authorization": "Token <your_auth_token>" }`
+
+Payload schema:
+```
+{
+  "name": "Project Name",
+  "status": 1,
+  "summary": "Project summary",
+  "researchTopics": ["research topic"],
+  "ageRanges": ["age range],
+  "deliveryModes": ["delivery mode"],
+  "timeline": "timeline",
+  "commitmentLength": "commitment length",
+  "incentives": "none",
+  "additionalInformation": "",
+  "alternateContact": {
+     "first_name": "",
+      "last_name": "",
+      "email": "",
+      "phone": "",
+      "website": ""
+  },
+  "alternateLocation": ""
+}
+```
+
+_Example response:_ HTTP status 201 if successful, 400 if an error occurred.
+
+**Notes:**
+* `status` is `1` for `Completed`, `2` for `In Progress`, `3` for `Not Started`
+
 ## Collaborator Related Endpoints
 
 ## Search Related Endpoints
