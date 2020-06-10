@@ -645,6 +645,7 @@ _Permissions:_ None
 _Parameters/Payload_:
 
 Payload schema:
+
 Searching for research partners (users)
 ```
 {
@@ -678,6 +679,7 @@ _Example response:_ Has same response schema as GET /users/ or GET /projects/, j
 * HTTP verb convention is violated here for reasons I forget as of writing this documentation. It might have been because we didn't want to have a very long URL to make a GET request to but in hindsight it was probably a bad choice.
 * `category` is either `"projects"` or `"partners"`, if the field is not supplied it will default to filtering projects
 * If `q` is the empty string or not supplied, then it will be ignored when filtering for results
+* None of the filter categories are required, if they are not supplied it will not be used when filtering. As a result, if no fields are supplied then it will have the same behavior as GET /users/ or GET /projects/
 
 ### GET /collaboratorsearch/?q=
 _Description:_ If the query parameter `q` is empty or not supplied all users on the website will be returned. Otherwise, any users with an email that contains the query value will be returned. The user submitting the query will be excluded from the results.
