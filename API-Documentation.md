@@ -463,6 +463,56 @@ _Example response:_ HTTP status 201 if successful, 400 if an error occurred.
 **Notes:**
 * `status` is `1` for `Completed`, `2` for `In Progress`, `3` for `Not Started`
 
+### PUT /project/:id/update/
+_Description:_ Updates the project information of the project identified by `id`
+
+_Permissions:_ `IsAuthenticated` and `CanEditProject`, user must provide an authentication token and must be either the project owner or a collaborator with edit permissions.
+
+_Parameters/Payload_: 
+
+Requires the headers `{ "Content-Type": "application/json", "Authorization": "Token <your_auth_token>" }`
+
+Payload schema:
+```
+Same as POST /project/create/
+```
+
+_Example response:_ HTTP status 200 if successful, 400 if an error occurred.
+
+**Notes:**
+* `status` is `1` for `Completed`, `2` for `In Progress`, `3` for `Not Started`
+
+### DELETE /project/:id/delete/
+_Description:_ Deletes the project identified by `id`
+
+_Permissions:_ `IsAuthenticated` and `CanDeleteProject, user must provide an authentication token and be either the project owner or a collaborator with delete permissions.
+
+_Parameters/Payload_: Requires the headers `{ "Authorization": "Token <your_auth_token>" }`
+
+_Example response:_ HTTP status 204 if successful, 400 if an error occurred.
+
+### POST /project/:id/file/
+_Description:_ Uploads a file that is associated with the project identified by `id`.
+
+_Permissions:_ `IsAuthenticated` and `CanEditProject, user must provide an authentication token and be either the project owner or a collaborator with edit permissions.
+
+_Parameters/Payload_: Requires the headers `{ "Content-Type": "multipart/form-data", "Authorization": "Token <your_auth_token>" }`. Payload must have a key of `file` with the value being the uploaded file data.
+
+_Example response:_ HTTP status 201 if successful, 400 if an error occurred.
+
+If `:id` is not a valid project id, then HTTP status code 404 will be returned with the response body `{ "message": "Project not found." }`
+
+### DELETE /project/:project_id/file/:file_id/delete/
+_Description:_ Deletes the file identified by `file_id` that is associated with the project identified by `project_id`
+
+_Permissions:_ `IsAuthenticated` and `CanEditProject, user must provide an authentication token and be either the project owner or a collaborator with edit permissions.
+
+_Parameters/Payload_: Requires the headers `{ "Authorization": "Token <your_auth_token>" }`.
+
+_Example response:_ HTTP status 204 if successful, 400 if an error occurred.
+
+If `:project_id` is not a valid project id, then HTTP status code 404 will be returned with the response body `{ "message": "Project not found." }`. Similarly, if `:file_id` is not a valid file id for the project specified then a response body `{ "message": "File not found." }` will be returned with status code 404.
+
 ## Collaborator Related Endpoints
 
 ## Search Related Endpoints
