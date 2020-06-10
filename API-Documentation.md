@@ -503,7 +503,7 @@ _Example response:_ HTTP status 201 if successful, 400 if an error occurred.
 If `:id` is not a valid project id, then HTTP status code 404 will be returned with the response body `{ "message": "Project not found." }`
 
 ### DELETE /project/:project_id/file/:file_id/delete/
-_Description:_ Deletes the file identified by `file_id` that is associated with the project identified by `project_id`
+_Description:_ Deletes the file identified by `file_id` that is associated with the project identified by `project_id`.
 
 _Permissions:_ `IsAuthenticated` and `CanEditProject, user must provide an authentication token and be either the project owner or a collaborator with edit permissions.
 
@@ -514,6 +514,121 @@ _Example response:_ HTTP status 204 if successful, 400 if an error occurred.
 If `:project_id` is not a valid project id, then HTTP status code 404 will be returned with the response body `{ "message": "Project not found." }`. Similarly, if `:file_id` is not a valid file id for the project specified then a response body `{ "message": "File not found." }` will be returned with status code 404.
 
 ## Collaborator Related Endpoints
+
+### GET /project/:id/collaborators/
+_Description:_ Retrieves the collaborators for the project identified by `id`
+
+_Permissions:_ None
+
+_Parameters/Payload_: None
+
+_Example response:_ 
+```
+[
+  {
+    "pk": 1,
+    "editPermission": false,
+    "deletePermission": false,
+    "editCollaboratorsPermission": false,
+    "email": "test@gmail.com",
+    "first_name": "Foo",
+    "last_name": "Bar"
+  },
+  ...
+]
+```
+
+**Notes:**
+* Permissions of a collaborator define what they are allowed to do with a project they are a collaborator of
+
+### POST /project/:id/collaborator/add/
+_Description:_ Adds a collaborator to the project identified by `id`
+
+_Permissions:_ `IsAuthenticated` and `CanEditCollaborators`, user must provide an authentication token and either be the owner of the project or a collaborator with the permission to edit collaborators.
+
+_Parameters/Payload_: Requires the headers `{ "Authorization": "Token <your_auth_token>" }`.
+
+Payload schema:
+```
+{
+  "user": 1,
+  "editPermission": true,
+  "deletePermission": true,
+  "editCollaboratorsPermission": true
+}
+```
+
+_Example response:_ HTTP status 201 if successful, 400 if an error occurred or user making request did not have the proper permissions.
+
+**Notes:**
+* `user` is the id of the user that is being added as a collaborator. As a result, for a collaborator to be added to a project they must have an account on PRYDE Connect
+
+### PUT /project/:id/collaborator/update/
+_Description:_ Updates a collaborator already associated to the project identified by `id`
+
+_Permissions:_ `IsAuthenticated` and `CanEditCollaborators`, user must provide an authentication token and either be the owner of the project or a collaborator with the permission to edit collaborators.
+
+_Parameters/Payload_: Requires the headers `{ "Authorization": "Token <your_auth_token>", "Content-Type": "application/json" }`.
+
+Payload schema:
+```
+Same as POST /project/:id/collaborator/add/
+```
+
+_Example response:_ HTTP status 200 if successful, 404 if project not found or collaborator was not a pre-existing collaborator of the project, 400 if an error occurred or user making request did not have the proper permissions.
+
+### DELETE /project/:id/collaborator/delete/
+_Description:_ Deletes a collaborator associated to the project identified by `id`
+
+_Permissions:_ `IsAuthenticated` and `CanEditCollaborators`, user must provide an authentication token and either be the owner of the project or a collaborator with the permission to edit collaborators.
+
+_Parameters/Payload_: Requires the headers `{ "Authorization": "Token <your_auth_token>", "Content-Type": "application/json" }`.
+
+Payload schema:
+```
+{
+  "user": 1
+}
+```
+
+_Example response:_ HTTP status 204 if successful, 404 if project not found or collaborator was not a pre-existing collaborator of the project, 400 if an error occurred or user making request did not have the proper permissions.
+
+**Notes:**
+* Same as POST /project/:id/collaborator/add/, the `user` field is the id of the user being removed from the list of collaborators on the project
+
+### PUT /project/:id/togglevisibility/
+_Description:_ Toggles whether or not the project identified by `id` is shown on the collaborator's profile and appears in the project's collaborators list.
+
+_Permissions:_ `IsAuthenticated` and `IsCollaborator`, user must provide an authentication token and already be a collaborator on the project.
+
+_Parameters/Payload_: Requires the headers `{ "Authorization": "Token <your_auth_token>" }`.
+
+_Example response:_ HTTP status 200 if successful, 404 if project not found, 400 if an error occurred.
+
+**Notes:**
+* Same as POST /project/:id/collaborator/add/, the `user` field is the id of the user being removed from the list of collaborators on the project
+
+### GET /project/:id/permissions/
+_Description:_ Retrieves the permissions the user making the request has for the project identified by `id`
+
+_Permissions:_ `IsAuthenticated`, user must provide an authentication token.
+
+_Parameters/Payload_: Requires the headers `{ "Authorization": "Token <your_auth_token>", "Content-Type": "application/json" }`.
+
+_Example response:_
+```
+{
+  "editPermission": true,
+  "deletePermission": true,
+  "editCollaboratorsPermission": true,
+  "isCollaborator": true,
+  "showProjectOnProfile": true
+}
+```
+
+**Notes:**
+* If any of the permission fields are true, then `isCollaborator` will be true as well. `isCollaborator` is true if the user making the request is a collaborator on the project and not the owner, otherwise it will be false.
+* `showProjectOnProfile` will be true or false if the user making the request is a collaborator on the project, otherwise it will be null
 
 ## Search Related Endpoints
 
