@@ -632,6 +632,73 @@ _Example response:_
 
 ## Search Related Endpoints
 
+### POST /filter/
+_Description:_ 
+Returns a filtered list of projects or users. The algorithm is as follows:
+* Separate filter categories together are AND'd together and values within the same filter category are OR'd together. This is AND'd together with the results matching the query string.
+  * Ex: If you filtered for a project with Not Started/In Progress selected for the Status filter category and Animal Science/Agriculture selected for the Research Topic filter category and the query string "test", projects in the set `{"Not Started" ∪ "In Progress"} ∩ {"Animal Science" ∪ "Agriculture"} ∩ {"test"}` would be returned.
+* For projects, the query string matches on the project owner's first/last name, project name, research topics, and summary
+* For users, the query string matches on the user's name, email, location, research needs, and research description
+
+_Permissions:_ None
+
+_Parameters/Payload_:
+
+Payload schema:
+Searching for research partners (users)
+```
+{
+  q: "your query here",
+  category: "partners",
+  ageranges: ["Toddlers (2-3 years)", "Young teens (12-14 years)"],
+  deliverymodes: ["Summer Youth Employment Opportunities", "In-school Programming"],
+  location: ["Broome", "Fulton"],
+  researchinterest: ["Diversity Equity & Inclusion", "Environment & Sustainability", "Agriculture"],
+  researchtopic: ["Career Readiness", "Education & Learning", "Energy"],
+  status: ["Not Started", "In Progress"]
+}
+```
+Searching for projects
+```
+{
+  q: "your query here",
+  category: "projects",
+  ageranges: ["Toddlers (2-3 years)", "Young teens (12-14 years)"],
+  deliverymodes: ["Summer Youth Employment Opportunities", "In-school Programming"],
+  location: ["Broome", "Fulton"],
+  researchinterest: ["Diversity Equity & Inclusion", "Environment & Sustainability", "Agriculture"],
+  researchtopic: ["Career Readiness", "Education & Learning", "Energy"],
+  status: ["Not Started", "In Progress"]
+}
+```
+
+_Example response:_ Has same response schema as GET /users/ or GET /projects/, just with only the relevant users or projects returned.
+
+**Notes:**
+* HTTP verb convention is violated here for reasons I forget as of writing this documentation. It might have been because we didn't want to have a very long URL to make a GET request to but in hindsight it was probably a bad choice.
+* `category` is either `"projects"` or `"partners"`, if the field is not supplied it will default to filtering projects
+* If `q` is the empty string or not supplied, then it will be ignored when filtering for results
+
+### GET /collaboratorsearch/?q=
+_Description:_ If the query parameter `q` is empty or not supplied all users on the website will be returned. Otherwise, any users with an email that contains the query value will be returned. The user submitting the query will be excluded from the results.
+
+_Permissions:_ `IsAuthenticated`, user must provide an authentication token.
+
+_Parameters/Payload_: The query parameter `q` can be empty or have a value, and it does not have to be supplied.
+
+_Example response:_
+```
+[
+  {
+    "pk": 1,
+    "first_name": "Foo",
+    "last_name": "Bar",
+    "email": "test@gmail.com"
+  },
+  ...
+]
+```
+
 ## API Endpoint Permissions
 
 ### CanEditCollaborators
