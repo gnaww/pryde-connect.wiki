@@ -37,4 +37,14 @@ For adding new options to the research topics and research interests, refer to t
 For adding new options to the age ranges and delivery modes, refer to this commit: https://github.com/gnaww/pryde-connect/commit/54a4c4762777bd64368e832b8a8d65706aa7b06b
 
 ## Adding a new admin user to access the Admin Dashboard
-Log onto the [cPanel](https://cu-humec-03.mediathree.net:2083/) and under the **Software** section click on **Setup Python App**. Click on the pencil icon to edit the **prydeconnect.bctr.cornell.edu/api** application. Copy the command at the top to enter the Python virtual environment. It currently is `source /home/pcprod/virtualenv/backend/3.7/bin/activate && cd /home/pcprod/backend`, but this may be inaccurate in the future. Go back to the main menu of cPanel and under the **Advanced** section, click on **Terminal**. In **Terminal**, run `source /home/pcprod/virtualenv/backend/3.7/bin/activate && cd /home/pcprod/backend`. Then run `python manage.py createsuperuser`, which is the Django command to create an admin user. Follow the prompt and enter the email and password to use as the new admin account credentials. You can now log into the admin dashboard at [prydeconnect.bctr.cornell.edu/api/admin](https://prydeconnect.bctr.cornell.edu/api/admin) and make whatever changes you want.
+1. Log onto the [cPanel](https://cu-humec-03.mediathree.net:2083/)
+2. Under the **Software** section click on **Setup Python App** and click on the pencil icon to edit the **prydeconnect.bctr.cornell.edu/api** application.
+3. Copy the command at the top of the page to enter the Python virtual environment (you can click on the text to copy it to your clipboard). It currently is `source /home/pcprod/virtualenv/backend/3.7/bin/activate && cd /home/pcprod/backend`, but this may be inaccurate in the future.
+4. Go back to the main menu of cPanel and under the **Advanced** section, click on **Terminal**.
+5. In **Terminal**, right click on the terminal window and paste the command you copied from step 3 into the terminal and hit Enter.
+6. Type in `python manage.py createsuperuser` and hit Enter. This is the Django command to create an admin user.
+7. Follow the text prompts and enter the email and password to use as the new admin account credentials. Press Enter to submit your email/password/pass confirmation. **Note**: Nothing will appear on the terminal when you are typing in the password, just press Enter when you are done typing your password/password confirmation.
+8. You can now log into the admin dashboard at [prydeconnect.bctr.cornell.edu/api/admin](https://prydeconnect.bctr.cornell.edu/api/admin) and make whatever changes you want.
+
+Your terminal window should look like this if you completed all these steps successfully:
+![Screenshot of terminal window after successfully adding a new admin user](https://imgur.com/a/Nc25QK9)
