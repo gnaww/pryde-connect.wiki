@@ -47,4 +47,4 @@ For adding new options to the age ranges and delivery modes, refer to this commi
 8. You can now log into the admin dashboard at [prydeconnect.bctr.cornell.edu/api/admin](https://prydeconnect.bctr.cornell.edu/api/admin) and make whatever changes you want.
 
 Your terminal window should look like this if you completed all these steps successfully:
-![Screenshot of terminal window after successfully adding a new admin user](https://imgur.com/a/Nc25QK9)
+![Screenshot of terminal window after successfully adding a new admin user](https://i.imgur.com/xYArO3q.png)
