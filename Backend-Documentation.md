@@ -24,4 +24,8 @@ The authentication token is stored in `localStorage`, under the key `pryde_key`.
 
 ## Tables + Models
 
-The `Project` model has a field `isApproved` that is currently unused. By default, we allow only approved projects to be shown and interacted with on PRYDE Connect. However, when a new project is submitted it by default `isApproved` is set to true. `isApproved` was meant to be part of a feature where an admin of the website would review a project before approving it and letting it be shown on PRYDE Connect. Due to lack of time and other more important features taking priority this was never implemented. The admin however can still log into the admin dashboard and set a project's `isApproved` to be false, effectively removing it from PRYDE Connect while not deleting it, but it's not a very polished feature.
+The `Project` model has a field `isApproved` that is currently unused. By default, we allow only approved projects to be shown and interacted with on PRYDE Connect. However, when a new project is submitted it by default `isApproved` is set to true. `isApproved` was meant to be part of a feature where an admin of the website would review a project before approving it and letting it be shown on PRYDE Connect. Due to lack of time and other more important features taking priority this was never implemented. The admin however can still log into the admin dashboard and set a project's `isApproved` to be false, effectively removing it from PRYDE Connect while not deleting it.
+
+The `User` model also uses the `public_objects` user manager. The `public_objects` user manager filters out any users that do not have a confirmed email (and are non-staff), so users that haven't done that yet won't show up on PRYDE Connect.
+
+Projects and users models can both have age ranges/delivery modes/research topics associated with them, which is why what seems like duplicates of these models are defined.
