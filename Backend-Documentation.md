@@ -7,6 +7,20 @@ This section is for explaining any miscellaneous things in the backend that may 
 `admin.py` is where we define configuration options for the automatically generated Django admin dashboard. More documentation here: https://docs.djangoproject.com/en/3.0/ref/contrib/admin/
 
 
+## Authentication
+Users are authenticated and identified through a token based system. Requests to the backend API that require authentication as part of its permissions must have the user's authentication token attached to the request. Here is an example of how to attach the authentication token is attached in an frontend API request:
+```
+const USER_KEY = localStorage.getItem("pryde_key");
+
+const config = {
+  headers: {
+    Authorization: `Token ${USER_KEY}`
+  }
+};
+
+let response = await axios.post(url, data, config);
+```
+The authentication token is stored in `localStorage`, under the key `pryde_key`. On the backend when an authentication token is passed along with the request, the `id` of the user that is logged in and making the request can be accessed via `request.user.pk`.
 
 ## Tables + Models
 
