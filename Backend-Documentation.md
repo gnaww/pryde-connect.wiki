@@ -6,6 +6,7 @@ This section is for explaining any miscellaneous things in the backend that may 
 
 `admin.py` is where we define configuration options for the automatically generated Django admin dashboard. More documentation here: https://docs.djangoproject.com/en/3.0/ref/contrib/admin/
 
+`validators.py` is also not really used in the backend, it was the start of an attempt at validating file uploads such as profile pictures and project files.
 
 ## Authentication
 Users are authenticated and identified through a token based system. Requests to the backend API that require authentication as part of its permissions must have the user's authentication token attached to the request. Here is an example of how to attach the authentication token is attached in an frontend API request:
