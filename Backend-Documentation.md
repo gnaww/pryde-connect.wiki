@@ -1,0 +1,13 @@
+## Overview
+
+This section is for explaining any miscellaneous things in the backend that may not be immediately clear why they exist. It is not organized in any particular way, recommended to just read through this section if any questions come up.
+
+`backend/api/custom_adapter` and `backend/api/custom_register` are files needed to add more fields to the `User` model. This is required by `django-allauth`, which is what `django-rest-auth` is built on top of. `ACCOUNT_ADAPTER` and `REST_AUTH_REGISTER_SERIALIZERS` in `settings.py` refer to these files respectively. `researchInterests`/`ageRanges`/`deliveryModes` are treated differently in the custom adapter because they are separate models in the database, defined with a one-to-many relationship to user models. The custom serializer is for serializing the data and validating it to make sure it matches the types/constraints we set for the field.
+
+`admin.py` is where we define configuration options for the automatically generated Django admin dashboard. More documentation here: https://docs.djangoproject.com/en/3.0/ref/contrib/admin/
+
+
+
+## Tables + Models
+
+The `Project` model has a field `isApproved` that is currently unused. By default, we allow only approved projects to be shown and interacted with on PRYDE Connect. However, when a new project is submitted it by default `isApproved` is set to true. `isApproved` was meant to be part of a feature where an admin of the website would review a project before approving it and letting it be shown on PRYDE Connect. Due to lack of time and other more important features taking priority this was never implemented. The admin however can still log into the admin dashboard and set a project's `isApproved` to be false, effectively removing it from PRYDE Connect while not deleting it, but it's not a very polished feature.
