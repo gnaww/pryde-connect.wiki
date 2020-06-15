@@ -1,4 +1,10 @@
 **Note: All of the endpoints documented below are prefixed with `/api/v1/`, which can be changed in the file `backend/pryde_backend/urls.py`**
+### Sections
+* [User Related Endpoints](https://github.com/gnaww/pryde-connect/wiki/API-Documentation#user-related-endpoints)
+* [Project Related Endpoints](https://github.com/gnaww/pryde-connect/wiki/API-Documentation#project-related-endpoints)
+* [Collaborator Related Endpoints](https://github.com/gnaww/pryde-connect/wiki/API-Documentation#collaborator-related-endpoints)
+* [Search Related Endpoints](https://github.com/gnaww/pryde-connect/wiki/API-Documentation#search-related-endpoints)
+* [API Endpoint Permissions](https://github.com/gnaww/pryde-connect/wiki/API-Documentation#api-endpoint-permissions)
 
 ## User Related Endpoints
 
