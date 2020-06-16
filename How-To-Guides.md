@@ -55,7 +55,7 @@ If when you go to [cPanel](https://cu-humec-03.mediathree.net:2083/), you see a 
 4. Go back to the main menu of cPanel and under the **Advanced** section, click on **Terminal**.
 5. In **Terminal**, right click on the terminal window and paste the command you copied from step 3 into the terminal and hit Enter.
 6. Type in `python manage.py createsuperuser` and hit Enter. This is the Django command to create an admin user.
-7. Follow the text prompts and enter the email and password to use as the new admin account credentials. Press Enter to submit your email/password/pass confirmation. **Note**: Nothing will appear on the terminal when you are typing in the password, just press Enter when you are done typing your password/password confirmation.
+7. Follow the text prompts and enter the email and password to use as the new admin account credentials. Press Enter to submit your email/password/pass confirmation. Your email cannot already be used by another user or admin account on the website. **Note**: Nothing will appear on the terminal when you are typing in the password, just press Enter when you are done typing your password/password confirmation.
 8. You can now log into the admin dashboard at [prydeconnect.bctr.cornell.edu/api/admin](https://prydeconnect.bctr.cornell.edu/api/admin) and make whatever changes you want.
 
 Your terminal window should look like this if you completed all these steps successfully:
