@@ -38,6 +38,7 @@ For adding new options to the age ranges and delivery modes, refer to this commi
 
 ## Adding a new admin user to access the Admin Dashboard
 **Important**
+
 If when you go to [cPanel](https://cu-humec-03.mediathree.net:2083/), you see a message like "This site can't be reached" or something similar that means your IP address was not added to the whitelisted IP addresses for cPanel. To whitelist your IP address follow these steps:
 1. Log onto https://cornell.media3.net/ with your Cornell information.
 2. Click on **My Services** in the sidebar on the left (by default it should bring you to **My Services** though).
