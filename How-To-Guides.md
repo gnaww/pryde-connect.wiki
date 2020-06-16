@@ -37,6 +37,17 @@ For adding new options to the research topics and research interests, refer to t
 For adding new options to the age ranges and delivery modes, refer to this commit: https://github.com/gnaww/pryde-connect/commit/54a4c4762777bd64368e832b8a8d65706aa7b06b
 
 ## Adding a new admin user to access the Admin Dashboard
+**Important**
+If when you go to [cPanel](https://cu-humec-03.mediathree.net:2083/), you see a message like "This site can't be reached" or something similar that means your IP address was not added to the whitelisted IP addresses for cPanel. To whitelist your IP address follow these steps:
+1. Log onto https://cornell.media3.net/ with your Cornell information.
+2. Click on **My Services** in the sidebar on the left (by default it should bring you to **My Services** though).
+3. Click on the red link `cu-humec-03` under **SERVERNAME**.
+4. This should bring you to a page labelled **Instances/Sites**.  Click on **Security Suite** in the sidebar on the left.
+5. This should bring you to a page labelled **Security Suite**. Click on the tab **Allow List** on this page.
+6. Submit your IP address in the box labelled "New Ip To allow:". It should display your current IP address in a yellow box underneath, but if you cannot find it you can also get your IP address from this website: https://mxtoolbox.com/whatismyip/
+7. Now you should be able to go to [cPanel](https://cu-humec-03.mediathree.net:2083/) and load the login page.
+
+To add a new admin account to access the admin dashboard:
 1. Log onto the [cPanel](https://cu-humec-03.mediathree.net:2083/)
 2. Under the **Software** section click on **Setup Python App** and click on the pencil icon to edit the **prydeconnect.bctr.cornell.edu/api** application.
 3. Copy the command at the top of the page to enter the Python virtual environment (you can click on the text to copy it to your clipboard). It currently is `source /home/pcprod/virtualenv/backend/3.7/bin/activate && cd /home/pcprod/backend`, but this may be inaccurate in the future.
