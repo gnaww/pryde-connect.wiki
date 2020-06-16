@@ -1,0 +1,15 @@
+These are all personal opinions of mine and problems I noticed during development that were not fixed.
+
+### Research Topics/Delivery Modes/Age Ranges Constants
+Currently the way the constants are stored for project/user research topics, delivery modes, and age ranges is extremely redundant. The information is repeated in the SQL query for the monthly newsletter, the GET /filter/ endpoint, the frontend, and potentially other places I'm forgetting. This means that if options for research topics/delivery modes/age ranges are added or removed then the constant definitions must be changed in multiple places, and forgetting to change it in one place may cause things to break. This is obviously bad design. A solution for this that wasn't implemented might be to store the constant definitions in a separate table in the database, then dynamically retrieve the constants from the database when it is needed. Or just having a file where all constant definitions are universally imported from.
+
+Adding another question to the signup process should not be too difficult, as the questions are defined in `FormContent.js` in the respective folder. However in any case, any question that relies on constants to populate the question answer options will have the pain points described above.
+
+### Inconsistencies in Namings/Schemas
+If you read through the API documentation and the code, you will probably notice a lot of inconsistencies in naming patterns and the schemas used for the API. We didn't plan well enough before beginning the implementation, so this should be improved as well to prevent confusion in development and just as a better practice.
+
+### Database Schema
+The database definitions is also inconsistent sometimes with what is the agreed upon representation of a null/empty value. This has caused issues in the frontend when rendering. There are probably also better ways to design the models, such as the `alternateContact` field on the Project model. `alternateContact` was chosen to be a JSONField because the alternate contact didn't necessarily have to be a user on the website and storing it as a JSON was the quickest/easiest way to implement it.
+
+### Django and django-rest-auth
+Using `django-rest-auth` was helpful at times, but it makes it very cumbersome to extend the User model. Django makes some things easier (the main reason we chose Django was because it provides an automatically generated admin dashboard) but in my opinion perhaps abstracts too much stuff away. It can make a lot of things seem like black magic to someone developing with it, so when things go wrong it is difficult to debug and fix. It also tended to sometimes make things difficult to customize when the hooks we needed for customization didn't exist, or weren't well documented. This is just a general gripe, not really actionable unless the backend is completely rewritten to use something else other than Django. A lot of the issues I experienced with it can also probably be attributed to the fact that Django isn't really meant to be turned into a REST API.
