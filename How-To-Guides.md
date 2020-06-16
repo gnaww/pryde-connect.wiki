@@ -48,7 +48,7 @@ If when you go to [cPanel](https://cu-humec-03.mediathree.net:2083/), you see a 
 6. Submit your IP address in the box labelled "New Ip To allow:". It should display your current IP address in a yellow box underneath, but if you cannot find it you can also get your IP address from this website: https://mxtoolbox.com/whatismyip/
 7. Now you should be able to go to [cPanel](https://cu-humec-03.mediathree.net:2083/) and load the login page.
 
-To add a new admin account to access the admin dashboard:
+**To add a new admin account to access the admin dashboard:**
 1. Log onto the [cPanel](https://cu-humec-03.mediathree.net:2083/)
 2. Under the **Software** section click on **Setup Python App** and click on the pencil icon to edit the **prydeconnect.bctr.cornell.edu/api** application.
 3. Copy the command at the top of the page to enter the Python virtual environment (you can click on the text to copy it to your clipboard). It currently is `source /home/pcprod/virtualenv/backend/3.7/bin/activate && cd /home/pcprod/backend`, but this may be inaccurate in the future.
